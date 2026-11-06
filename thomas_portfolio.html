@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600&family=Noto+Serif+Georgian:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #0d0c0b;
@@ -25,8 +26,24 @@
   box-sizing: border-box;
   color-scheme: dark;
 }
+/* Georgian uses the Noto fonts, which cover the Georgian script.
+   Georgian has no capital letters, so the wide letter-spacing used on Latin labels is turned down. */
+:root[lang="ka"] {
+  --serif: "Noto Serif Georgian", "Times New Roman", serif;
+  --sans: "Noto Sans Georgian", "Helvetica Neue", Arial, sans-serif;
+}
+html[lang="ka"] .eyebrow,
+html[lang="ka"] .info small,
+html[lang="ka"] .price .pill,
+html[lang="ka"] .tags span,
+html[lang="ka"] .scroll { letter-spacing: .02em; }
+html[lang="ka"] .eyebrow { font-size: 14px; }
+html[lang="ka"] .hero h1 { font-size: clamp(40px, 7.4vw, 118px); line-height: 1.12; }
+html[lang="ka"] h2 { line-height: 1.12; }
+html[lang="ka"] .info small { font-size: 13px; }
+html[lang="ka"] .price .pill { font-size: 12px; }
 *, *::before, *::after { box-sizing: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--bg); overflow-x: hidden; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -85,7 +102,7 @@ nav.top.small { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding
   70% { box-shadow: 0 0 0 12px rgba(200, 167, 106, 0); }
   100% { box-shadow: 0 0 0 0 rgba(200, 167, 106, 0); }
 }
-nav.top ul { display: flex; gap: clamp(16px, 3vw, 38px); list-style: none; margin: 0; padding: 0; font-size: 14px; letter-spacing: .02em; }
+nav.top ul { display: flex; gap: clamp(16px, 3vw, 38px); list-style: none; margin: 0; padding: 0; font-size: 14px; letter-spacing: .02em; align-items: center; }
 nav.top ul a { color: var(--mute); position: relative; padding: 4px 0; transition: color .35s; }
 nav.top ul a::after {
   content: ""; position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%;
@@ -93,6 +110,19 @@ nav.top ul a::after {
 }
 nav.top ul a:hover, nav.top ul a.on { color: var(--ink); }
 nav.top ul a:hover::after, nav.top ul a.on::after { transform: scaleX(1); transform-origin: left; }
+
+/* Language switch */
+.lang-switch { display: flex; gap: 6px; }
+.lang-switch button {
+  background: none; border: 1px solid var(--line); border-radius: 99px;
+  color: var(--mute); padding: 4px 12px; font-size: 13px; line-height: 1.4;
+  cursor: pointer; letter-spacing: .04em;
+  transition: color .35s, border-color .35s, background-color .35s;
+}
+.lang-switch button:hover { color: var(--ink); border-color: var(--gold); }
+.lang-switch button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #111; }
+.lang-switch button:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
 .menu { display: none; background: none; border: 0; cursor: pointer; width: 34px; height: 34px; position: relative; }
 .menu span { position: absolute; left: 6px; right: 6px; height: 1.5px; background: var(--ink); transition: .4s var(--ease); }
 .menu span:nth-child(1) { top: 12px; }
@@ -568,6 +598,7 @@ footer {
     box-shadow: -30px 0 60px rgba(0, 0, 0, .5);
   }
   nav.top ul.open { transform: none; visibility: visible; transition: transform .6s var(--ease); }
+  .lang-switch { margin-top: 10px; }
   .menu { display: block; z-index: 70; }
   form { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
@@ -589,36 +620,40 @@ footer {
   <a class="logo" href="#top"><i></i>Thomas</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
   <ul id="links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#process">How I work</a></li>
-    <li><a href="#prices">Prices</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#work" data-ka="სამუშაოები">Work</a></li>
+    <li><a href="#about" data-ka="ჩემს შესახებ">About</a></li>
+    <li><a href="#process" data-ka="როგორ ვმუშაობ">How I work</a></li>
+    <li><a href="#prices" data-ka="ფასები">Prices</a></li>
+    <li><a href="#contact" data-ka="კონტაქტი">Contact</a></li>
+    <li class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ka" aria-pressed="false">ქართული</button>
+    </li>
   </ul>
 </nav>
 
 <main>
 <header class="hero" id="top">
-  <p class="eyebrow">Full-stack developer · Georgia</p>
+  <p class="eyebrow" data-ka="Full-stack დეველოპერი · საქართველო">Full-stack developer · Georgia</p>
   <h1>
-    <span class="line"><span>Websites that</span></span>
-    <span class="line"><span>bring <em>customers</em></span></span>
-    <span class="line"><span>to your door.</span></span>
+    <span class="line"><span data-ka="ვებსაიტები, რომლებიც">Websites that</span></span>
+    <span class="line"><span data-ka="<em>მომხმარებელს</em>">bring <em>customers</em></span></span>
+    <span class="line"><span data-ka="თქვენს კარამდე მიიყვანს.">to your door.</span></span>
   </h1>
-  <p class="lead">I build fast, clean websites for small local businesses: cafés, salons, tour agencies and clinics. Fair prices, and you see a free demo before you pay anything.</p>
+  <p class="lead" data-ka="ვქმნი სწრაფ, სუფთა ვებსაიტებს მცირე ადგილობრივი ბიზნესებისთვის: კაფეებისთვის, სალონებისთვის, ტურისტული სააგენტოებისა და კლინიკებისთვის. სამართლიანი ფასები და უფასო დემო, სანამ რაიმეს გადაიხდით.">I build fast, clean websites for small local businesses: cafés, salons, tour agencies and clinics. Fair prices, and you see a free demo before you pay anything.</p>
   <div class="cta-row">
-    <a class="btn solid magnet" href="#work">See my work <span class="arr">→</span></a>
-    <a class="btn magnet" href="#contact">Get a free demo</a>
+    <a class="btn solid magnet" href="#work" data-ka="ნახეთ ჩემი ნამუშევრები <span class='arr'>→</span>">See my work <span class="arr">→</span></a>
+    <a class="btn magnet" href="#contact" data-ka="მიიღეთ უფასო დემო">Get a free demo</a>
   </div>
-  <div class="scroll"><i></i>Scroll</div>
+  <div class="scroll"><i></i><span data-ka="ქვემოთ">Scroll</span></div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
 
 <section id="work">
   <div class="wrap">
-    <p class="eyebrow rv">Selected work</p>
-    <h2 class="rv">Recent <em>demos</em></h2>
+    <p class="eyebrow rv" data-ka="არჩეული ნამუშევრები">Selected work</p>
+    <h2 class="rv" data-ka="ბოლო <em>დემოები</em>">Recent <em>demos</em></h2>
     <div class="stack">
 
       <!-- PROJECT 1 -->
@@ -628,20 +663,20 @@ footer {
             <div class="top"><b></b><b></b><b></b><span>maison-lumiere.demo</span></div>
             <div class="win-screen">
               <!-- HOW TO ADD A SCREENSHOT: Put your image file path or link inside src="" below (for example: src="hotel.png") -->
-              <img class="site-shot" src="screenshots/maison-lumiere.png" alt="Maison Lumière preview: a bright, calm hotel room" loading="lazy" width="1200" height="801">
+              <img class="site-shot" src="screenshots/maison-lumiere.png" alt="Maison Lumière preview: a bright, calm hotel room" data-ka-alt="Maison Lumière-ის გადახედვა: ნათელი, მშვიდი სასტუმრო ნომერი" loading="lazy" width="1200" height="801">
               <div class="body"><div class="t"></div><div class="t s"></div><div class="g"><i></i><i></i><i></i></div></div>
             </div>
           </div>
         </div>
         <div class="info">
           <div>
-            <small>Hotel · Booking</small>
+            <small data-ka="სასტუმრო · დაჯავშნა">Hotel · Booking</small>
             <h3>Maison Lumière</h3>
-            <p>A boutique hotel site with room galleries and a booking flow that takes three taps.</p>
-            <div class="tags"><span>Design</span><span>Development</span><span>Booking</span></div>
+            <p data-ka="ბუტიკ სასტუმროს საიტი ნომრების გალერეითა და დაჯავშნით, რომელიც სამი შეხებით სრულდება.">A boutique hotel site with room galleries and a booking flow that takes three taps.</p>
+            <div class="tags"><span data-ka="დიზაინი">Design</span><span data-ka="დეველოპმენტი">Development</span><span data-ka="დაჯავშნა">Booking</span></div>
           </div>
           <!-- HOW TO CHANGE LIVE DEMO LINK: Replace the href="" URL below with your own hosted site link -->
-          <a class="link" href="https://maison-lumi-re-six.vercel.app" target="_blank" rel="noopener">Open live demo <span>→</span></a>
+          <a class="link" href="https://maison-lumi-re-six.vercel.app" target="_blank" rel="noopener" data-ka="ცოცხალი დემოს ნახვა <span>→</span>">Open live demo <span>→</span></a>
         </div>
       </article>
 
@@ -652,19 +687,19 @@ footer {
             <div class="top"><b></b><b></b><b></b><span>atelier-nord.demo</span></div>
             <div class="win-screen">
               <!-- HOW TO ADD A SCREENSHOT: Put your image file path or link inside src="" below -->
-              <img class="site-shot" src="screenshots/atelier-nord.png" alt="Atelier Nord preview: a modern house at dusk" loading="lazy" width="1200" height="801">
+              <img class="site-shot" src="screenshots/atelier-nord.png" alt="Atelier Nord preview: a modern house at dusk" data-ka-alt="Atelier Nord-ის გადახედვა: თანამედროვე სახლი დაღამებისას" loading="lazy" width="1200" height="801">
               <div class="body"><div class="t"></div><div class="t s"></div><div class="g"><i></i><i></i><i></i></div></div>
             </div>
           </div>
         </div>
         <div class="info">
           <div>
-            <small>Studio · Portfolio</small>
+            <small data-ka="სტუდია · პორტფოლიო">Studio · Portfolio</small>
             <h3>Atelier Nord</h3>
-            <p>An architecture portfolio where every project opens as a slow, scroll-driven story.</p>
-            <div class="tags"><span>Design</span><span>Motion</span><span>CMS</span></div>
+            <p data-ka="არქიტექტურული პორტფოლიო, სადაც თითოეული პროექტი ნელი, სქროლით მართული ისტორიაა.">An architecture portfolio where every project opens as a slow, scroll-driven story.</p>
+            <div class="tags"><span data-ka="დიზაინი">Design</span><span data-ka="მოძრაობა">Motion</span><span>CMS</span></div>
           </div>
-          <a class="link" href="https://atelier-nord-gamma.vercel.app" target="_blank" rel="noopener">Open live demo <span>→</span></a>
+          <a class="link" href="https://atelier-nord-gamma.vercel.app" target="_blank" rel="noopener" data-ka="ცოცხალი დემოს ნახვა <span>→</span>">Open live demo <span>→</span></a>
         </div>
       </article>
 
@@ -675,19 +710,19 @@ footer {
             <div class="top"><b></b><b></b><b></b><span>verde-coffee.demo</span></div>
             <div class="win-screen">
               <!-- HOW TO ADD A SCREENSHOT: Put your image file path or link inside src="" below -->
-              <img class="site-shot" src="screenshots/verde.png" alt="Verde Coffee preview" loading="lazy">
+              <img class="site-shot" src="screenshots/verde.png" alt="Verde Coffee preview" data-ka-alt="Verde Coffee-ის გადახედვა" loading="lazy">
               <div class="body"><div class="t"></div><div class="t s"></div><div class="g"><i></i><i></i><i></i></div></div>
             </div>
           </div>
         </div>
         <div class="info">
           <div>
-            <small>Roastery · Shop</small>
+            <small data-ka="ყავის გამოწვა · მაღაზია">Roastery · Shop</small>
             <h3>Verde Coffee</h3>
-            <p>A coffee shop with a subscription builder and a checkout that feels effortless.</p>
-            <div class="tags"><span>Development</span><span>Shop</span><span>Speed</span></div>
+            <p data-ka="ყავის მაღაზია გამოწერის კონსტრუქტორითა და სწრაფი, მარტივი გადახდით.">A coffee shop with a subscription builder and a checkout that feels effortless.</p>
+            <div class="tags"><span data-ka="დეველოპმენტი">Development</span><span data-ka="მაღაზია">Shop</span><span data-ka="სიჩქარე">Speed</span></div>
           </div>
-          <a class="link" href="https://verde-coffee-theta.vercel.app" target="_blank" rel="noopener">Open live demo <span>→</span></a>
+          <a class="link" href="https://verde-coffee-theta.vercel.app" target="_blank" rel="noopener" data-ka="ცოცხალი დემოს ნახვა <span>→</span>">Open live demo <span>→</span></a>
         </div>
       </article>
 
@@ -698,19 +733,19 @@ footer {
             <div class="top"><b></b><b></b><b></b><span>orbit-finance.demo</span></div>
             <div class="win-screen">
               <!-- HOW TO ADD A SCREENSHOT: Put your image file path or link inside src="" below -->
-              <img class="site-shot" src="screenshots/orbit.png" alt="Orbit Finance preview" loading="lazy">
+              <img class="site-shot" src="screenshots/orbit.png" alt="Orbit Finance preview" data-ka-alt="Orbit Finance-ის გადახედვა" loading="lazy">
               <div class="body"><div class="t"></div><div class="t s"></div><div class="g"><i></i><i></i><i></i></div></div>
             </div>
           </div>
         </div>
         <div class="info">
           <div>
-            <small>Finance · Dashboard</small>
+            <small data-ka="ფინანსები · დეშბორდი">Finance · Dashboard</small>
             <h3>Orbit Finance</h3>
-            <p>A client dashboard that turns dense numbers into clear, calm charts.</p>
-            <div class="tags"><span>Product design</span><span>Dashboard</span></div>
+            <p data-ka="კლიენტის დეშბორდი, რომელიც რთულ ციფრებს მკაფიო, მშვიდ დიაგრამებად აქცევს.">A client dashboard that turns dense numbers into clear, calm charts.</p>
+            <div class="tags"><span data-ka="პროდუქტის დიზაინი">Product design</span><span data-ka="დეშბორდი">Dashboard</span></div>
           </div>
-          <a class="link" href="https://orbit-finance-xi.vercel.app" target="_blank" rel="noopener">Open live demo <span>→</span></a>
+          <a class="link" href="https://orbit-finance-xi.vercel.app" target="_blank" rel="noopener" data-ka="ცოცხალი დემოს ნახვა <span>→</span>">Open live demo <span>→</span></a>
         </div>
       </article>
 
@@ -723,14 +758,14 @@ footer {
   <div class="wrap">
     <div class="about-clean rv">
       <div>
-        <p class="eyebrow">About me</p>
-        <h3>Hi, I’m Thomas. I build the parts of a website people <em>see</em>, and the parts that make it <em>work</em>.</h3>
+        <p class="eyebrow" data-ka="ჩემს შესახებ">About me</p>
+        <h3 data-ka="გამარჯობა, მე თომა ვარ. ვქმნი ვებსაიტის იმ ნაწილებს, რასაც ხალხი <em>ხედავს</em>, და იმ ნაწილებს, რომლებიც მას <em>მუშაობას</em> აძლევს.">Hi, I’m Thomas. I build the parts of a website people <em>see</em>, and the parts that make it <em>work</em>.</h3>
       </div>
       <div class="about-body">
-        <p>I’m a full-stack developer based in Georgia. On the front end, I design clean, modern pages that load fast and look great on every phone. On the back end, I make contact forms, bookings, and admin panels actually work without headaches.</p>
-        <p>Small local businesses shouldn’t need a massive agency budget just to be found by customers online. That’s why I keep my prices affordable and build you a free working preview before you pay anything.</p>
+        <p data-ka="მე ვარ full-stack დეველოპერი საქართველოდან. ფრონტენდში ვქმნი სუფთა, თანამედროვე გვერდებს, რომლებიც სწრაფად იტვირთება და კარგად გამოიყურება ყველა ტელეფონზე. ბექენდში ვაკეთებ საკონტაქტო ფორმებს, დაჯავშნებსა და ადმინისტრატორის პანელებს, რომლებიც რეალურად მუშაობს.">I’m a full-stack developer based in Georgia. On the front end, I design clean, modern pages that load fast and look great on every phone. On the back end, I make contact forms, bookings, and admin panels actually work without headaches.</p>
+        <p data-ka="მცირე ადგილობრივ ბიზნესს არ სჭირდება დიდი სააგენტოს ბიუჯეტი, რომ ონლაინ მომხმარებლებმა იპოვონ. ამიტომ ფასები ხელმისაწვდომი მაქვს და ყოველთვის უფასო სამუშაო დემოს ვაკეთებ, სანამ რაიმეს გადაიხდით.">Small local businesses shouldn’t need a massive agency budget just to be found by customers online. That’s why I keep my prices affordable and build you a free working preview before you pay anything.</p>
         <div class="skills" id="skills">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>Vercel</span><span>Responsive design</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>Vercel</span><span data-ka="რესპონსიული დიზაინი">Responsive design</span>
         </div>
       </div>
     </div>
@@ -739,14 +774,14 @@ footer {
 
 <section id="process">
   <div class="wrap">
-    <p class="eyebrow rv">How I work</p>
-    <h2 class="rv">Four steps, <em>no surprises</em></h2>
+    <p class="eyebrow rv" data-ka="როგორ ვმუშაობ">How I work</p>
+    <h2 class="rv" data-ka="ოთხი ნაბიჯი, <em>მოულოდნელობების გარეშე</em>">Four steps, <em>no surprises</em></h2>
     <div class="steps" id="steps">
       <div class="rail"></div>
-      <div class="step" style="--d:0s"><span class="num">1</span><h4>Find</h4><p>I look at how your customers find you today and spot what they can’t find.</p></div>
-      <div class="step" style="--d:.15s"><span class="num">2</span><h4>Demo</h4><p>I build a free preview with your logo and photos. No commitment, no risk.</p></div>
-      <div class="step" style="--d:.3s"><span class="num">3</span><h4>Agree</h4><p>We write down exactly what’s included, the price and the date, in a short written agreement.</p></div>
-      <div class="step" style="--d:.45s"><span class="num">4</span><h4>Launch</h4><p>A deposit to start, the rest once you’re happy. Then we connect your domain and go live.</p></div>
+      <div class="step" style="--d:0s"><span class="num">1</span><h4 data-ka="პოვნა">Find</h4><p data-ka="ვნახავ, როგორ გპოულობენ მომხმარებლები დღეს და რას ვერ პოულობენ.">I look at how your customers find you today and spot what they can’t find.</p></div>
+      <div class="step" style="--d:.15s"><span class="num">2</span><h4 data-ka="დემო">Demo</h4><p data-ka="ვქმნი უფასო დემოს თქვენი ლოგოთი და ფოტოებით. ვალდებულებისა და რისკის გარეშე.">I build a free preview with your logo and photos. No commitment, no risk.</p></div>
+      <div class="step" style="--d:.3s"><span class="num">3</span><h4 data-ka="შეთანხმება">Agree</h4><p data-ka="მოკლე წერილობით შეთანხმებაში ზუსტად ვწერთ, რა შედის, ფასსა და ვადას.">We write down exactly what’s included, the price and the date, in a short written agreement.</p></div>
+      <div class="step" style="--d:.45s"><span class="num">4</span><h4 data-ka="გაშვება">Launch</h4><p data-ka="დასაწყებად ავანსი, დანარჩენი მაშინ, როცა კმაყოფილი იქნებით. შემდეგ ვაერთებთ თქვენს დომენს და ვუშვებთ საიტს.">A deposit to start, the rest once you’re happy. Then we connect your domain and go live.</p></div>
     </div>
   </div>
 </section>
@@ -754,85 +789,85 @@ footer {
 <!-- PRICES SECTION (Lowered prices + separated scroll-reveal wrapper so 3D tilt works identically on all 3 cards) -->
 <section id="prices">
   <div class="wrap">
-    <p class="eyebrow rv">Prices</p>
-    <h2 class="rv">Fair prices, <em>in lari</em></h2>
+    <p class="eyebrow rv" data-ka="ფასები">Prices</p>
+    <h2 class="rv" data-ka="სამართლიანი ფასები, <em>ლარებში</em>">Fair prices, <em>in lari</em></h2>
     <div class="prices">
 
       <div class="price-wrap rv" style="--d:0s">
         <article class="price tilt">
           <div>
-            <h4>Starter</h4>
-            <div class="amount">from 180<small>₾</small></div>
-            <p class="muted">A single, clean page that tells people who you are and how to reach you.</p>
+            <h4 data-ka="სტარტერი">Starter</h4>
+            <div class="amount" data-ka="180<small>₾-დან</small>">from 180<small>₾</small></div>
+            <p class="muted" data-ka="ერთი სუფთა გვერდი, რომელიც ხალხს გაუმხელს, ვინ ხართ და როგორ დაგიკავშირდნენ.">A single, clean page that tells people who you are and how to reach you.</p>
             <ul>
-              <li>1 page, mobile-friendly</li>
-              <li>Contact form or map</li>
-              <li>Your logo and photos</li>
+              <li data-ka="1 გვერდი, მობილურისთვის მორგებული">1 page, mobile-friendly</li>
+              <li data-ka="საკონტაქტო ფორმა ან რუკა">Contact form or map</li>
+              <li data-ka="თქვენი ლოგო და ფოტოები">Your logo and photos</li>
             </ul>
           </div>
-          <a class="btn magnet" href="#contact">Ask about this <span class="arr">→</span></a>
+          <a class="btn magnet" href="#contact" data-ka="იკითხეთ ამის შესახებ <span class='arr'>→</span>">Ask about this <span class="arr">→</span></a>
         </article>
       </div>
 
       <div class="price-wrap rv" style="--d:.1s">
         <article class="price hot tilt">
-          <span class="pill">Most popular</span>
+          <span class="pill" data-ka="ყველაზე პოპულარული">Most popular</span>
           <div>
-            <h4>Business</h4>
-            <div class="amount">from 390<small>₾</small></div>
-            <p class="muted">A full site for a business that wants more bookings and calls.</p>
+            <h4 data-ka="ბიზნესი">Business</h4>
+            <div class="amount" data-ka="390<small>₾-დან</small>">from 390<small>₾</small></div>
+            <p class="muted" data-ka="სრული საიტი ბიზნესისთვის, რომელსაც მეტი დაჯავშნა და ზარი სურს.">A full site for a business that wants more bookings and calls.</p>
             <ul>
-              <li>Up to 4 pages</li>
-              <li>Booking or order form</li>
-              <li>Google Maps and social links</li>
-              <li>2 free rounds of changes</li>
+              <li data-ka="მაქსიმუმ 4 გვერდი">Up to 4 pages</li>
+              <li data-ka="დაჯავშნის ან შეკვეთის ფორმა">Booking or order form</li>
+              <li data-ka="Google Maps და სოციალური ქსელები">Google Maps and social links</li>
+              <li data-ka="2 უფასო ცვლილების რაუნდი">2 free rounds of changes</li>
             </ul>
           </div>
-          <a class="btn solid magnet" href="#contact">Ask about this <span class="arr">→</span></a>
+          <a class="btn solid magnet" href="#contact" data-ka="იკითხეთ ამის შესახებ <span class='arr'>→</span>">Ask about this <span class="arr">→</span></a>
         </article>
       </div>
 
       <div class="price-wrap rv" style="--d:.2s">
         <article class="price tilt">
           <div>
-            <h4>Custom</h4>
-            <div class="amount">from 650<small>₾</small></div>
-            <p class="muted">Admin panel, several languages, or custom tools with a fixed price up front.</p>
+            <h4 data-ka="ინდივიდუალური">Custom</h4>
+            <div class="amount" data-ka="650<small>₾-დან</small>">from 650<small>₾</small></div>
+            <p class="muted" data-ka="ადმინისტრატორის პანელი, რამდენიმე ენა ან ინდივიდუალური ხელსაწყოები ფიქსირებული ფასით წინასწარ.">Admin panel, several languages, or custom tools with a fixed price up front.</p>
             <ul>
-              <li>Admin panel to edit products</li>
+              <li data-ka="ადმინ-პანელი პროდუქტების რედაქტირებისთვის">Admin panel to edit products</li>
               <li>Languages (ქართული, English)</li>
-              <li>Anything you need, agreed first</li>
+              <li data-ka="ყველაფერი, რაც გჭირდებათ, წინასწარ შეთანხმებული">Anything you need, agreed first</li>
             </ul>
           </div>
-          <a class="btn magnet" href="#contact">Tell me what you need <span class="arr">→</span></a>
+          <a class="btn magnet" href="#contact" data-ka="მითხარით, რა გჭირდებათ <span class='arr'>→</span>">Tell me what you need <span class="arr">→</span></a>
         </article>
       </div>
 
     </div>
-    <p class="fine rv">Prices are examples. Payment is 50% to start and 50% before your domain goes live. Your domain and hosting costs are paid by you, and the domain stays in your name.</p>
+    <p class="fine rv" data-ka="ფასები მაგალითებია. გადახდა: 50% დასაწყებად და 50% დომენის გააქტიურებამდე. დომენისა და ჰოსტინგის ხარჯს თქვენ ფარავთ, დომენი კი თქვენს სახელზე რჩება. შენიშვნა: ვაკეთებ საინფორმაციო საიტებს, კატალოგებსა და დაჯავშნის/შეკვეთის მოთხოვნის ფორმებს (ონლაინ ბარათით პირდაპირი გადახდა არ შედის).">Prices are examples. Payment is 50% to start and 50% before your domain goes live. Your domain and hosting costs are paid by you, and the domain stays in your name. Note: I build informational sites, catalogs, and booking/order request forms (direct online bank card checkout is not included).</p>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap contact">
     <div class="rv">
-      <p class="eyebrow">Contact</p>
-      <h2>Let’s make your <em>website</em></h2>
-      <p class="lead">Tell me about your business. I’ll reply within two working days, and if you like, I’ll show you a free demo first.</p>
+      <p class="eyebrow" data-ka="კონტაქტი">Contact</p>
+      <h2 data-ka="შევქმნათ თქვენი <em>ვებსაიტი</em>">Let’s make your <em>website</em></h2>
+      <p class="lead" data-ka="მიამბეთ თქვენს ბიზნესზე. ორი სამუშაო დღის განმავლობაში გიპასუხებთ და თუ გსურთ, ჯერ უფასო დემოს გაჩვენებთ.">Tell me about your business. I’ll reply within two working days, and if you like, I’ll show you a free demo first.</p>
       <!-- REPLACE THIS EMAIL WITH YOUR REAL EMAIL ADDRESS -->
       <a class="mailbig magnet" id="mailLink" href="mailto:tomapiroma@gmail.com">tomapiroma@gmail.com</a>
     </div>
     <!-- data-endpoint: where the Flask backend lives. "/contact" works when Flask serves this page.
          If the page is hosted elsewhere, use the full URL, e.g. https://api.yourdomain.ge/contact -->
     <form id="cform" class="rv" style="--d:.15s" data-endpoint="/contact" novalidate>
-      <div class="f"><input id="c-name" name="name" placeholder=" " autocomplete="name" required maxlength="80"><label for="c-name">Your name</label><small class="err" data-for="name"></small></div>
-      <div class="f"><input id="c-biz" name="business" placeholder=" " maxlength="80"><label for="c-biz">Business name</label></div>
-      <div class="f"><input id="c-mail" name="email" type="text" inputmode="email" placeholder=" " autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120"><label for="c-mail">Email or phone</label><small class="err" data-for="email"></small></div>
-      <div class="f"><select id="c-need" name="need" class="filled"><option>New website</option><option>Redesign of my site</option><option>Booking or order form</option><option>Not sure yet</option></select><label for="c-need">What do you need?</label></div>
-      <div class="f wide"><textarea id="c-msg" name="message" placeholder=" " rows="4" maxlength="1000" required></textarea><label for="c-msg">Tell me about your business</label><small class="err" data-for="message"></small></div>
+      <div class="f"><input id="c-name" name="name" placeholder=" " autocomplete="name" required maxlength="80"><label for="c-name" data-ka="თქვენი სახელი">Your name</label><small class="err" data-for="name"></small></div>
+      <div class="f"><input id="c-biz" name="business" placeholder=" " maxlength="80"><label for="c-biz" data-ka="ბიზნესის სახელი">Business name</label></div>
+      <div class="f"><input id="c-mail" name="email" type="text" inputmode="email" placeholder=" " autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120"><label for="c-mail" data-ka="ელფოსტა ან ტელეფონი">Email or phone</label><small class="err" data-for="email"></small></div>
+      <div class="f"><select id="c-need" name="need" class="filled"><option value="New website" data-ka="ახალი ვებსაიტი">New website</option><option value="Redesign of my site" data-ka="საიტის რედიზაინი">Redesign of my site</option><option value="Booking or order form" data-ka="დაჯავშნის ან შეკვეთის ფორმა">Booking or order form</option><option value="Not sure yet" data-ka="ჯერ არ ვიცი">Not sure yet</option></select><label for="c-need" data-ka="რა გჭირდებათ?">What do you need?</label></div>
+      <div class="f wide"><textarea id="c-msg" name="message" placeholder=" " rows="4" maxlength="1000" required></textarea><label for="c-msg" data-ka="მიამბეთ თქვენს ბიზნესზე">Tell me about your business</label><small class="err" data-for="message"></small></div>
       <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="submit">
-        <button class="btn solid magnet" type="submit">Send message <span class="arr">→</span></button>
+        <button class="btn solid magnet" type="submit" data-ka="გაგზავნა <span class='arr'>→</span>">Send message <span class="arr">→</span></button>
         <p id="status" role="status" aria-live="polite"></p>
       </div>
     </form>
@@ -840,7 +875,7 @@ footer {
 </section>
 </main>
 
-<footer><span>© <span id="yr">2026</span> Thomas</span><span>Built with care in Georgia</span></footer>
+<footer><span>© <span id="yr">2026</span> Thomas</span><span data-ka="შექმნილია სიყვარულით საქართველოში">Built with care in Georgia</span></footer>
 
 <script>
 (function () {
@@ -852,14 +887,84 @@ footer {
       $$ = function (s, c) { return [].slice.call((c || d).querySelectorAll(s)); };
 
   d.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- Language (English / Georgian) ---------- */
+  var MSG = {
+    en: {
+      nameErr: "Please enter your name.",
+      emailErr: "Enter an email or phone number.",
+      msgErr: "Tell me a little more (10+ characters).",
+      checkFields: "Please check the highlighted fields.",
+      sending: "Sending…",
+      sent: "Thank you! Your message has been sent.",
+      generic: "Something went wrong. Please try again, or email me directly.",
+      mailOpen: "Your email app should open with the message ready. If nothing happens, write to {to}."
+    },
+    ka: {
+      nameErr: "გთხოვთ, შეიყვანოთ თქვენი სახელი.",
+      emailErr: "შეიყვანეთ ელფოსტა ან ტელეფონის ნომერი.",
+      msgErr: "მიამბეთ ცოტა მეტი (მინიმუმ 10 სიმბოლო).",
+      checkFields: "გთხოვთ, შეამოწმოთ მონიშნული ველები.",
+      sending: "იგზავნება…",
+      sent: "მადლობა! თქვენი შეტყობინება გაიგზავნა.",
+      generic: "რაღაც შეცდომა მოხდა. სცადეთ ხელახლა, ან მომწერეთ ელფოსტაზე.",
+      mailOpen: "თქვენი ელფოსტის აპლიკაცია უნდა გაიხსნას შეტყობინებით. თუ არაფერი მოხდა, მოგვწერეთ: {to}."
+    }
+  };
+  var MARQUEE = {
+    en: ["Cafés", "Salons", "Tour agencies", "Clinics", "Shops", "Restaurants", "Studios"],
+    ka: ["კაფეები", "სალონები", "ტურისტული სააგენტოები", "კლინიკები", "მაღაზიები", "რესტორნები", "სტუდიები"]
+  };
+  var TITLE = { en: "Thomas — Full-stack developer", ka: "თომასი — Full-stack დეველოპერი" };
+  var FIELD_ERR = { name: "nameErr", email: "emailErr", message: "msgErr" };
+  var LANG_KEY = "site-lang";
+
+  function readSaved() { try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; } }
+  function saveLang(l) { try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private mode: fine */ } }
+
+  var lang = (function () {
+    var q = (new URLSearchParams(w.location.search)).get("lang");
+    if (q === "ka" || q === "en") return q;
+    var s = readSaved();
+    if (s === "ka" || s === "en") return s;
+    return (w.navigator.language || "").toLowerCase().indexOf("ka") === 0 ? "ka" : "en";
+  })();
+
+  function M(key) { return MSG[lang][key]; }
+
+  function setLang(l) {
+    lang = l;
+    saveLang(l);
+    d.documentElement.lang = l;
+    d.title = TITLE[l];
+    // Text: each translatable element keeps its English original in data-en on first switch
+    $$("[data-ka]").forEach(function (el) {
+      if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
+      el.innerHTML = l === "ka" ? el.getAttribute("data-ka") : el.getAttribute("data-en");
+    });
+    // Image alt text
+    $$("[data-ka-alt]").forEach(function (el) {
+      if (!el.hasAttribute("data-en-alt")) el.setAttribute("data-en-alt", el.getAttribute("alt") || "");
+      el.setAttribute("alt", l === "ka" ? el.getAttribute("data-ka-alt") : el.getAttribute("data-en-alt"));
+    });
+    // Marquee
+    var words = MARQUEE[l];
+    $("#mq").innerHTML = words.concat(words).map(function (x) { return "<span>" + x + " <b>✦</b></span>"; }).join("");
+    // Switch buttons
+    $$(".lang-switch button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l));
+    });
+  }
+  $$(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+  setLang(lang);
+
+  /* ---------- Intro animation ---------- */
   // Start the hero intro on load, but never leave it blank if fonts/images are slow
   function startIntro() { requestAnimationFrame(function () { d.body.classList.add("go"); }); }
   if (d.readyState === "complete") startIntro();
   else { w.addEventListener("load", startIntro); setTimeout(startIntro, 2500); }
-
-  // Marquee items
-  var words = ["Cafés", "Salons", "Tour agencies", "Clinics", "Shops", "Restaurants", "Studios"];
-  $("#mq").innerHTML = words.concat(words).map(function (x) { return "<span>" + x + " <b>✦</b></span>"; }).join("");
 
   // Reveal on scroll
   var io = new IntersectionObserver(function (es) {
@@ -1000,7 +1105,7 @@ footer {
     });
   }
 
-  // Contact form: sends to the Flask /contact endpoint, falls back to the visitor's email app
+  /* ---------- Contact form: Flask /contact, falls back to the visitor's email app ---------- */
   var form = $("#cform"), status = $("#status"), sendBtn = $('button[type="submit"]', form), sending = false;
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, PHONE_RE = /^\+?[\d\s()-]{7,20}$/;
   function fld(n) { return form.querySelector('[name="' + n + '"]'); }
@@ -1035,7 +1140,7 @@ footer {
     var subject = "Website enquiry: " + (p.business || p.name);
     var body = "Name: " + p.name + "\nBusiness: " + p.business + "\nContact: " + p.email + "\nNeed: " + p.need + "\n\n" + p.message;
     w.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    say("ok", "Your email app should open with the message ready. If nothing happens, write to " + to + ".");
+    say("ok", M("mailOpen").replace("{to}", to));
   }
   function done() { sending = false; sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy"); }
 
@@ -1047,17 +1152,17 @@ footer {
     var p = payload();
     if (p.website) return; // honeypot
     var firstBad = null;
-    if (p.name.length < 2) { setErr("name", "Please enter your name."); firstBad = firstBad || "name"; }
-    if (!EMAIL_RE.test(p.email) && !PHONE_RE.test(p.email)) { setErr("email", "Enter an email or phone number."); firstBad = firstBad || "email"; }
-    if (p.message.length < 10) { setErr("message", "Tell me a little more (10+ characters)."); firstBad = firstBad || "message"; }
-    if (firstBad) { say("bad", "Please check the highlighted fields."); fld(firstBad).focus(); return; }
+    if (p.name.length < 2) { setErr("name", M("nameErr")); firstBad = firstBad || "name"; }
+    if (!EMAIL_RE.test(p.email) && !PHONE_RE.test(p.email)) { setErr("email", M("emailErr")); firstBad = firstBad || "email"; }
+    if (p.message.length < 10) { setErr("message", M("msgErr")); firstBad = firstBad || "message"; }
+    if (firstBad) { say("bad", M("checkFields")); fld(firstBad).focus(); return; }
 
     var endpoint = form.getAttribute("data-endpoint");
     // Opened straight from disk (file://) or no backend configured → use the email app
     if (!endpoint || w.location.protocol === "file:" || !w.fetch) { openMailApp(p); return; }
 
     sending = true; sendBtn.disabled = true; sendBtn.setAttribute("aria-busy", "true");
-    say("", "Sending…");
+    say("", M("sending"));
     var ctrl = w.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     fetch(endpoint, {
@@ -1072,14 +1177,14 @@ footer {
       if (r.res.ok && r.data.success) {
         form.reset();
         fld("need").classList.add("filled");
-        say("ok", r.data.message || "Thank you! Your message has been sent.");
+        say("ok", M("sent"));
       } else if (r.res.status === 400 && r.data.fields) {
-        Object.keys(r.data.fields).forEach(function (k) { if (fld(k)) setErr(k, r.data.fields[k]); });
-        say("bad", r.data.error || "Please check the highlighted fields.");
+        Object.keys(r.data.fields).forEach(function (k) { if (fld(k) && FIELD_ERR[k]) setErr(k, M(FIELD_ERR[k])); });
+        say("bad", M("checkFields"));
       } else if (r.res.status === 404 || r.res.status === 405) {
         openMailApp(p); // static hosting with no backend behind it
       } else {
-        say("bad", r.data.error || "Something went wrong. Please try again, or email me directly.");
+        say("bad", M("generic"));
       }
     }).catch(function () {
       clearTimeout(timer); done();
