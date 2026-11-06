@@ -1,0 +1,20 @@
+{
+  "builds": [
+    { "src": "app.py", "use": "@vercel/python" },
+    { "src": "thomas_portfolio.html", "use": "@vercel/static" },
+    { "src": "screenshots/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/contact", "dest": "app.py" },
+    { "src": "/screenshots/(.*)", "dest": "/screenshots/$1" },
+    {
+      "src": "/",
+      "dest": "/thomas_portfolio.html",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      }
+    }
+  ]
+}
