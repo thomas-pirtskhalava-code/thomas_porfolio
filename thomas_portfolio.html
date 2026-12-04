@@ -434,8 +434,6 @@ h2 em { font-style: italic; color: var(--gold2); }
 .t-3d { grid-column: span 4; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(16px, 3vw, 40px); }
 .t-3d .txt { display: flex; flex-direction: column; gap: 14px; height: 100%; }
 .t-motion, .t-admin, .t-shop, .t-lang { grid-column: span 2; }
-.t-video { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(20px, 4vw, 56px); }
-.t-video .txt { display: flex; flex-direction: column; gap: 14px; }
 
 /* 3D: a cube you can turn with the mouse */
 .stage { position: relative; height: clamp(220px, 24vw, 300px); perspective: 900px; display: grid; place-items: center; }
@@ -484,14 +482,6 @@ h2 em { font-style: italic; color: var(--gold2); }
   34%, 100% { background: transparent; border-color: var(--line); color: var(--mute); }
 }
 
-/* Video: an editing timeline with a moving playhead */
-.timeline { position: relative; display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); }
-.timeline .track { display: flex; gap: 6px; height: 34px; }
-.timeline .track b { border-radius: 6px; background: linear-gradient(180deg, rgba(200, 167, 106, .55), rgba(200, 167, 106, .2)); }
-.timeline .track.audio { height: 20px; }
-.timeline .track.audio b { background: repeating-linear-gradient(90deg, rgba(242, 237, 228, .28) 0 2px, transparent 2px 5px); }
-.timeline .head { position: absolute; top: 8px; bottom: 8px; width: 2px; background: var(--gold2); left: 18px; box-shadow: 0 0 12px rgba(230, 207, 156, .7); animation: play 6s linear infinite; }
-@keyframes play { to { left: calc(100% - 20px); } }
 
 /* Process Steps */
 .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -661,7 +651,7 @@ footer {
   .tags { margin-top: 12px; }
   .about-clean, .contact { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr 1fr; }
-  .t-3d, .t-video { grid-column: 1 / -1; }
+  .t-3d { grid-column: 1 / -1; }
   .t-motion, .t-admin, .t-shop, .t-lang { grid-column: span 1; }
   .steps { grid-template-columns: 1fr 1fr; }
   .rail { display: none; }
@@ -689,7 +679,7 @@ footer {
   form { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .bento { grid-template-columns: 1fr; }
-  .t-3d, .t-video { grid-template-columns: 1fr; }
+  .t-3d { grid-template-columns: 1fr; }
   .t-motion, .t-admin, .t-shop, .t-lang { grid-column: 1 / -1; }
   .stage { height: 220px; }
 }
@@ -896,19 +886,6 @@ footer {
         <p data-ka="ქართული, ინგლისური და რუსული, ერთი შეხებით გადართვით.">Georgian, English and Russian, switched with one tap.</p>
       </article>
 
-      <article class="tile t-video rv">
-        <div class="txt">
-          <small data-ka="ვიდეო">Video</small>
-          <h3 data-ka="ვიდეო მონტაჟი">Video editing</h3>
-          <p data-ka="მოკლე ვიდეოები Instagram-ისა და TikTok-ისთვის, სარეკლამო კლიპები და ვიდეო ფონები საიტისთვის.">Short videos for Instagram and TikTok, promo clips, and video backgrounds for your site.</p>
-        </div>
-        <div class="timeline" aria-hidden="true">
-          <div class="track"><b style="flex:3"></b><b style="flex:1.4"></b><b style="flex:2.2"></b><b style="flex:1"></b></div>
-          <div class="track"><b style="flex:1.2;opacity:.55"></b><b style="flex:2.6;opacity:.55"></b><b style="flex:1.8;opacity:.55"></b></div>
-          <div class="track audio"><b style="flex:1"></b></div>
-          <i class="head"></i>
-        </div>
-      </article>
 
     </div>
   </div>
@@ -926,7 +903,7 @@ footer {
         <p data-ka="მე ვარ full-stack დეველოპერი საქართველოდან. ფრონტენდში ვქმნი სუფთა, თანამედროვე გვერდებს, რომლებიც სწრაფად იტვირთება და კარგად გამოიყურება ყველა ტელეფონზე. ბექენდში ვაკეთებ საკონტაქტო ფორმებს, დაჯავშნებსა და ადმინისტრატორის პანელებს, რომლებიც რეალურად მუშაობს.">I’m a full-stack developer based in Georgia. On the front end, I design clean, modern pages that load fast and look great on every phone. On the back end, I make contact forms, bookings, and admin panels actually work without headaches.</p>
         <p data-ka="მცირე ადგილობრივ ბიზნესს არ სჭირდება დიდი სააგენტოს ბიუჯეტი, რომ ონლაინ მომხმარებლებმა იპოვონ. ამიტომ ფასები ხელმისაწვდომი მაქვს და ყოველთვის უფასო სამუშაო დემოს ვაკეთებ, სანამ რაიმეს გადაიხდით.">Small local businesses shouldn’t need a massive agency budget just to be found by customers online. That’s why I keep my prices affordable and build you a free working preview before you pay anything.</p>
         <div class="skills" id="skills">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>Vercel</span><span data-ka="რესპონსიული დიზაინი">Responsive design</span><span data-ka="3D მოდელირება">3D modelling</span><span data-ka="ანიმაცია">Animation</span><span data-ka="ვიდეო მონტაჟი">Video editing</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>Vercel</span><span data-ka="რესპონსიული დიზაინი">Responsive design</span><span data-ka="3D მოდელირება">3D modelling</span><span data-ka="ანიმაცია">Animation</span>
         </div>
       </div>
     </div>
@@ -1025,7 +1002,7 @@ footer {
       <div class="f"><input id="c-name" name="name" placeholder=" " autocomplete="name" required maxlength="80"><label for="c-name" data-ka="თქვენი სახელი">Your name</label><small class="err" data-for="name"></small></div>
       <div class="f"><input id="c-biz" name="business" placeholder=" " maxlength="80"><label for="c-biz" data-ka="ბიზნესის სახელი">Business name</label></div>
       <div class="f"><input id="c-mail" name="email" type="text" inputmode="email" placeholder=" " autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120"><label for="c-mail" data-ka="ელფოსტა ან ტელეფონი">Email or phone</label><small class="err" data-for="email"></small></div>
-      <div class="f"><select id="c-need" name="need" class="filled"><option value="New website" data-ka="ახალი ვებსაიტი">New website</option><option value="Redesign of my site" data-ka="საიტის რედიზაინი">Redesign of my site</option><option value="Booking or order form" data-ka="დაჯავშნის ან შეკვეთის ფორმა">Booking or order form</option><option value="3D, animation or video" data-ka="3D, ანიმაცია ან ვიდეო">3D, animation or video</option><option value="Not sure yet" data-ka="ჯერ არ ვიცი">Not sure yet</option></select><label for="c-need" data-ka="რა გჭირდებათ?">What do you need?</label></div>
+      <div class="f"><select id="c-need" name="need" class="filled"><option value="New website" data-ka="ახალი ვებსაიტი">New website</option><option value="Redesign of my site" data-ka="საიტის რედიზაინი">Redesign of my site</option><option value="Booking or order form" data-ka="დაჯავშნის ან შეკვეთის ფორმა">Booking or order form</option><option value="3D or animation" data-ka="3D ან ანიმაცია">3D or animation</option><option value="Not sure yet" data-ka="ჯერ არ ვიცი">Not sure yet</option></select><label for="c-need" data-ka="რა გჭირდებათ?">What do you need?</label></div>
       <div class="f wide"><textarea id="c-msg" name="message" placeholder=" " rows="4" maxlength="1000" required></textarea><label for="c-msg" data-ka="მიამბეთ თქვენს ბიზნესზე">Tell me about your business</label><small class="err" data-for="message"></small></div>
       <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="submit">
