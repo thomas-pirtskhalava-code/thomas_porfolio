@@ -36,6 +36,7 @@ html[lang="ka"] .eyebrow,
 html[lang="ka"] .info small,
 html[lang="ka"] .price .pill,
 html[lang="ka"] .tags span,
+html[lang="ka"] .tile small,
 html[lang="ka"] .scroll { letter-spacing: .02em; }
 html[lang="ka"] .eyebrow { font-size: 14px; }
 html[lang="ka"] .hero h1 { font-size: clamp(40px, 7.4vw, 118px); line-height: 1.12; }
@@ -412,6 +413,86 @@ h2 em { font-style: italic; color: var(--gold2); }
 .skills span:hover { border-color: var(--gold); color: var(--gold2); }
 .in .skills span, .skills.in span { opacity: 1; transform: none; }
 
+/* Services — what else I can build (bento grid) */
+.svc-intro { color: var(--mute); max-width: 60ch; font-size: 18px; margin: calc(clamp(36px, 5vw, 60px) * -0.55) 0 clamp(36px, 5vw, 56px); }
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.tile {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 24px;
+  background: linear-gradient(160deg, var(--surface2), var(--surface) 60%);
+  padding: clamp(24px, 3vw, 38px);
+  display: flex; flex-direction: column; gap: 14px;
+  transition: border-color .4s, box-shadow .55s var(--ease);
+}
+.tile:hover { border-color: rgba(200, 167, 106, .5); box-shadow: 0 28px 60px -32px rgba(200, 167, 106, .3); }
+.tile small { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.tile h3 { font: 400 clamp(28px, 2.8vw, 40px)/1.1 var(--serif); margin: 0; }
+.tile p { color: var(--mute); margin: 0; font-size: 16px; }
+.tile ul { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 8px; color: var(--mute); font-size: 15px; }
+.tile li::before { content: "—"; color: var(--gold); margin-right: 10px; }
+.tile .link { margin-top: auto; }
+.t-3d { grid-column: span 4; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(16px, 3vw, 40px); }
+.t-3d .txt { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.t-motion, .t-admin, .t-shop, .t-lang { grid-column: span 2; }
+.t-video { grid-column: span 6; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(20px, 4vw, 56px); }
+.t-video .txt { display: flex; flex-direction: column; gap: 14px; }
+
+/* 3D: a cube you can turn with the mouse */
+.stage { position: relative; height: clamp(220px, 24vw, 300px); perspective: 900px; display: grid; place-items: center; }
+.stage::after {
+  content: ""; position: absolute; left: 18%; right: 18%; bottom: 8%; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(200, 167, 106, .28), transparent);
+}
+.cube-wrap { transform-style: preserve-3d; transition: transform .7s var(--ease); }
+.cube {
+  --s: clamp(104px, 10.5vw, 146px);
+  width: var(--s); height: var(--s); position: relative; transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(35deg);
+  animation: spin3d 16s linear infinite;
+}
+.cube i {
+  position: absolute; inset: 0; border: 1px solid var(--gold);
+  background: rgba(200, 167, 106, .05); box-shadow: inset 0 0 32px rgba(200, 167, 106, .14);
+}
+.cube i::after { content: ""; position: absolute; inset: 22%; border: 1px solid rgba(200, 167, 106, .35); border-radius: 50%; }
+.cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+@keyframes spin3d { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+.stage-hint { position: absolute; bottom: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+@media (hover: none) { .stage-hint { display: none; } }
+
+/* Motion: a line that draws itself */
+.squiggle { width: 100%; max-width: 260px; height: 64px; margin: 6px 0 2px; overflow: visible; }
+.squiggle path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 3.6s var(--ease) infinite alternate; }
+.squiggle circle { fill: var(--gold2); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Languages: the pills take turns */
+.langs { display: flex; gap: 8px; margin: 4px 0; }
+.langs span {
+  border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px; font-size: 14px; color: var(--mute);
+  animation: langturn 4.5s infinite;
+}
+.langs span:nth-child(2) { animation-delay: 1.5s; }
+.langs span:nth-child(3) { animation-delay: 3s; }
+@keyframes langturn {
+  0%, 28% { background: var(--gold); border-color: var(--gold); color: #111; }
+  34%, 100% { background: transparent; border-color: var(--line); color: var(--mute); }
+}
+
+/* Video: an editing timeline with a moving playhead */
+.timeline { position: relative; display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); }
+.timeline .track { display: flex; gap: 6px; height: 34px; }
+.timeline .track b { border-radius: 6px; background: linear-gradient(180deg, rgba(200, 167, 106, .55), rgba(200, 167, 106, .2)); }
+.timeline .track.audio { height: 20px; }
+.timeline .track.audio b { background: repeating-linear-gradient(90deg, rgba(242, 237, 228, .28) 0 2px, transparent 2px 5px); }
+.timeline .head { position: absolute; top: 8px; bottom: 8px; width: 2px; background: var(--gold2); left: 18px; box-shadow: 0 0 12px rgba(230, 207, 156, .7); animation: play 6s linear infinite; }
+@keyframes play { to { left: calc(100% - 20px); } }
+
 /* Process Steps */
 .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .rail { position: absolute; left: 0; right: 0; top: 30px; height: 1px; background: var(--line); overflow: hidden; }
@@ -579,6 +660,9 @@ footer {
   .info h3 { font-size: clamp(26px, 4.5vw, 36px); margin: 6px 0 8px; }
   .tags { margin-top: 12px; }
   .about-clean, .contact { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .t-3d, .t-video { grid-column: 1 / -1; }
+  .t-motion, .t-admin, .t-shop, .t-lang { grid-column: span 1; }
   .steps { grid-template-columns: 1fr 1fr; }
   .rail { display: none; }
   .prices { grid-template-columns: 1fr; }
@@ -588,7 +672,7 @@ footer {
   .win .g i { aspect-ratio: 2/1; }
   .info { padding: 16px 22px; gap: 12px; }
 }
-@media (max-width: 720px) {
+@media (max-width: 1000px) {
   nav.top ul {
     position: fixed; top: 0; right: 0; bottom: 0; width: min(78vw, 320px);
     background: var(--surface); flex-direction: column; justify-content: center;
@@ -600,8 +684,14 @@ footer {
   nav.top ul.open { transform: none; visibility: visible; transition: transform .6s var(--ease); }
   .lang-switch { margin-top: 10px; }
   .menu { display: block; z-index: 70; }
+}
+@media (max-width: 720px) {
   form { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: 1fr; }
+  .t-3d, .t-video { grid-template-columns: 1fr; }
+  .t-motion, .t-admin, .t-shop, .t-lang { grid-column: 1 / -1; }
+  .stage { height: 220px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -621,6 +711,7 @@ footer {
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
   <ul id="links">
     <li><a href="#work" data-ka="სამუშაოები">Work</a></li>
+    <li><a href="#services" data-ka="სერვისები">Services</a></li>
     <li><a href="#about" data-ka="ჩემს შესახებ">About</a></li>
     <li><a href="#process" data-ka="როგორ ვმუშაობ">How I work</a></li>
     <li><a href="#prices" data-ka="ფასები">Prices</a></li>
@@ -753,6 +844,76 @@ footer {
   </div>
 </section>
 
+<!-- SERVICES SECTION: what I can build beyond a simple site -->
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow rv" data-ka="მეტი შესაძლებლობები">Beyond the basics</p>
+    <h2 class="rv" data-ka="მეტი, ვიდრე <em>უბრალოდ საიტი</em>">More than <em>a website</em></h2>
+    <p class="svc-intro rv" data-ka="როცა ბიზნესს სჭირდება რაღაც, რაც მომხმარებელს დაამახსოვრდება, ამასაც გავაკეთებ. აქედან უმეტესი უკვე მუშაობს კლიენტების საიტებზე, მაგალითად PAWLY-ზე.">When a business needs something customers will remember, I can build that too. Most of this is already live on client sites like PAWLY.</p>
+    <div class="bento">
+
+      <article class="tile t-3d rv">
+        <div class="txt">
+          <small>3D</small>
+          <h3 data-ka="ინტერაქტიული 3D">Interactive 3D</h3>
+          <p data-ka="3D მოდელები, რომლებსაც მნახველი თითით ატრიალებს: პროდუქტები, ზომების გზამკვლევი და ყველაფერი, რაც 3D-ში უფრო ადვილად გასაგებია.">3D models that visitors turn with a finger: products, size guides, anything that’s easier to understand in 3D.</p>
+          <ul>
+            <li data-ka="3D მოდელირება">3D modelling</li>
+            <li data-ka="მბრუნავი 3D პირდაპირ საიტზე">Rotating 3D right on the site</li>
+            <li data-ka="მოდელები, რომლებსაც მფლობელი თავად ტვირთავს">Models the owner can upload</li>
+          </ul>
+          <a class="link" href="https://pawly-henna.vercel.app/sizes" target="_blank" rel="noopener" data-ka="ნახეთ 3D ძაღლი PAWLY-ზე <span>→</span>">See the 3D dog on PAWLY <span>→</span></a>
+        </div>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="cube-wrap" id="cubeWrap"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="stage-hint" data-ka="მოატრიალეთ მაუსით">Move your mouse</span>
+        </div>
+      </article>
+
+      <article class="tile t-motion rv" style="--d:.1s">
+        <small data-ka="მოძრაობა">Motion</small>
+        <h3 data-ka="ანიმაციები">Animations</h3>
+        <svg class="squiggle" viewBox="0 0 260 64" aria-hidden="true"><path d="M4 44 C 34 4, 66 4, 88 34 S 140 62, 164 34 S 214 4, 252 26"/><circle cx="252" cy="26" r="3"/></svg>
+        <p data-ka="ლოგოს ანიმაციური ინტრო, ვიდეო ფონები, სქროლის ეფექტები და 3D დახრის ბარათები, როგორიც ამ გვერდზე ფასების ბარათებია.">Logo intro animations, video backgrounds, scroll effects and 3D tilt cards, like the price cards on this page.</p>
+      </article>
+
+      <article class="tile t-admin rv">
+        <small data-ka="მართვა">Control</small>
+        <h3 data-ka="ადმინ-პანელი">Admin panel</h3>
+        <p data-ka="მფლობელი თავად ცვლის პროდუქტებს, ფასებს, ტექსტებს, ფოტოებს, ვიდეოებს და მარაგს, ჩემთან დარეკვის გარეშე.">Owners change products, prices, texts, photos, videos and stock themselves, without calling me.</p>
+      </article>
+
+      <article class="tile t-shop rv" style="--d:.1s">
+        <small data-ka="მაღაზია">Shop</small>
+        <h3 data-ka="მაღაზიის ფუნქციები">Shop features</h3>
+        <p data-ka="პროდუქტის გვერდები ფოტო-სლაიდერით, ძებნა, ზომის კალკულატორი და კალათა, რომელიც შეკვეთას პირდაპირ თქვენ გიგზავნით.">Product pages with photo sliders, search, a size calculator and a cart that sends the order straight to you.</p>
+      </article>
+
+      <article class="tile t-lang rv" style="--d:.2s">
+        <small data-ka="ენები">Languages</small>
+        <h3 data-ka="სამი ენა">Three languages</h3>
+        <div class="langs" aria-hidden="true"><span>ქა</span><span>EN</span><span>RU</span></div>
+        <p data-ka="ქართული, ინგლისური და რუსული, ერთი შეხებით გადართვით.">Georgian, English and Russian, switched with one tap.</p>
+      </article>
+
+      <article class="tile t-video rv">
+        <div class="txt">
+          <small data-ka="ვიდეო">Video</small>
+          <h3 data-ka="ვიდეო მონტაჟი">Video editing</h3>
+          <p data-ka="მოკლე ვიდეოები Instagram-ისა და TikTok-ისთვის, სარეკლამო კლიპები და ვიდეო ფონები საიტისთვის.">Short videos for Instagram and TikTok, promo clips, and video backgrounds for your site.</p>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <div class="track"><b style="flex:3"></b><b style="flex:1.4"></b><b style="flex:2.2"></b><b style="flex:1"></b></div>
+          <div class="track"><b style="flex:1.2;opacity:.55"></b><b style="flex:2.6;opacity:.55"></b><b style="flex:1.8;opacity:.55"></b></div>
+          <div class="track audio"><b style="flex:1"></b></div>
+          <i class="head"></i>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT SECTION (No picture/portrait box — clean editorial description only) -->
 <section id="about">
   <div class="wrap">
@@ -765,7 +926,7 @@ footer {
         <p data-ka="მე ვარ full-stack დეველოპერი საქართველოდან. ფრონტენდში ვქმნი სუფთა, თანამედროვე გვერდებს, რომლებიც სწრაფად იტვირთება და კარგად გამოიყურება ყველა ტელეფონზე. ბექენდში ვაკეთებ საკონტაქტო ფორმებს, დაჯავშნებსა და ადმინისტრატორის პანელებს, რომლებიც რეალურად მუშაობს.">I’m a full-stack developer based in Georgia. On the front end, I design clean, modern pages that load fast and look great on every phone. On the back end, I make contact forms, bookings, and admin panels actually work without headaches.</p>
         <p data-ka="მცირე ადგილობრივ ბიზნესს არ სჭირდება დიდი სააგენტოს ბიუჯეტი, რომ ონლაინ მომხმარებლებმა იპოვონ. ამიტომ ფასები ხელმისაწვდომი მაქვს და ყოველთვის უფასო სამუშაო დემოს ვაკეთებ, სანამ რაიმეს გადაიხდით.">Small local businesses shouldn’t need a massive agency budget just to be found by customers online. That’s why I keep my prices affordable and build you a free working preview before you pay anything.</p>
         <div class="skills" id="skills">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>Vercel</span><span data-ka="რესპონსიული დიზაინი">Responsive design</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>Vercel</span><span data-ka="რესპონსიული დიზაინი">Responsive design</span><span data-ka="3D მოდელირება">3D modelling</span><span data-ka="ანიმაცია">Animation</span><span data-ka="ვიდეო მონტაჟი">Video editing</span>
         </div>
       </div>
     </div>
@@ -835,7 +996,8 @@ footer {
             <p class="muted" data-ka="ადმინისტრატორის პანელი, რამდენიმე ენა ან ინდივიდუალური ხელსაწყოები ფიქსირებული ფასით წინასწარ.">Admin panel, several languages, or custom tools with a fixed price up front.</p>
             <ul>
               <li data-ka="ადმინ-პანელი პროდუქტების რედაქტირებისთვის">Admin panel to edit products</li>
-              <li>Languages (ქართული, English)</li>
+              <li data-ka="ენები (ქართული, English, Русский)">Languages (ქართული, English, Русский)</li>
+              <li data-ka="3D მოდელები და ანიმაციები">3D models and animations</li>
               <li data-ka="ყველაფერი, რაც გჭირდებათ, წინასწარ შეთანხმებული">Anything you need, agreed first</li>
             </ul>
           </div>
@@ -863,7 +1025,7 @@ footer {
       <div class="f"><input id="c-name" name="name" placeholder=" " autocomplete="name" required maxlength="80"><label for="c-name" data-ka="თქვენი სახელი">Your name</label><small class="err" data-for="name"></small></div>
       <div class="f"><input id="c-biz" name="business" placeholder=" " maxlength="80"><label for="c-biz" data-ka="ბიზნესის სახელი">Business name</label></div>
       <div class="f"><input id="c-mail" name="email" type="text" inputmode="email" placeholder=" " autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="120"><label for="c-mail" data-ka="ელფოსტა ან ტელეფონი">Email or phone</label><small class="err" data-for="email"></small></div>
-      <div class="f"><select id="c-need" name="need" class="filled"><option value="New website" data-ka="ახალი ვებსაიტი">New website</option><option value="Redesign of my site" data-ka="საიტის რედიზაინი">Redesign of my site</option><option value="Booking or order form" data-ka="დაჯავშნის ან შეკვეთის ფორმა">Booking or order form</option><option value="Not sure yet" data-ka="ჯერ არ ვიცი">Not sure yet</option></select><label for="c-need" data-ka="რა გჭირდებათ?">What do you need?</label></div>
+      <div class="f"><select id="c-need" name="need" class="filled"><option value="New website" data-ka="ახალი ვებსაიტი">New website</option><option value="Redesign of my site" data-ka="საიტის რედიზაინი">Redesign of my site</option><option value="Booking or order form" data-ka="დაჯავშნის ან შეკვეთის ფორმა">Booking or order form</option><option value="3D, animation or video" data-ka="3D, ანიმაცია ან ვიდეო">3D, animation or video</option><option value="Not sure yet" data-ka="ჯერ არ ვიცი">Not sure yet</option></select><label for="c-need" data-ka="რა გჭირდებათ?">What do you need?</label></div>
       <div class="f wide"><textarea id="c-msg" name="message" placeholder=" " rows="4" maxlength="1000" required></textarea><label for="c-msg" data-ka="მიამბეთ თქვენს ბიზნესზე">Tell me about your business</label><small class="err" data-for="message"></small></div>
       <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="submit">
@@ -1058,7 +1220,7 @@ footer {
   d.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && ul.classList.contains("open")) { closeMenu(); menu.focus(); }
   });
-  w.matchMedia("(min-width: 721px)").addEventListener("change", function (m) { if (m.matches) closeMenu(); });
+  w.matchMedia("(min-width: 1001px)").addEventListener("change", function (m) { if (m.matches) closeMenu(); });
 
   if (fine && !rm) {
     // Cursor ambient glow
@@ -1084,6 +1246,17 @@ footer {
         b.style.transform = "";
       });
     });
+
+    // Turn the 3D cube toward the mouse
+    var stage = $("#stage"), cubeWrap = $("#cubeWrap");
+    if (stage && cubeWrap) {
+      stage.parentNode.addEventListener("pointermove", function (e) {
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        cubeWrap.style.transform = "rotateX(" + (-y * 40).toFixed(1) + "deg) rotateY(" + (x * 60).toFixed(1) + "deg)";
+      });
+      stage.parentNode.addEventListener("pointerleave", function () { cubeWrap.style.transform = ""; });
+    }
 
     // Smooth 3D tilt on ALL price cards
     $$(".tilt").forEach(function (c) {

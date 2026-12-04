@@ -46,7 +46,7 @@ SMTP_TIMEOUT = 15
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PHONE_RE = re.compile(r"^\+?[\d\s()-]{7,20}$")
-ALLOWED_NEEDS = {"New website", "Redesign of my site", "Booking or order form", "Not sure yet"}
+ALLOWED_NEEDS = {"New website", "Redesign of my site", "Booking or order form", "3D, animation or video", "Not sure yet"}
 LIMITS = {"name": 80, "business": 80, "email": 120, "message": 1000}
 
 
